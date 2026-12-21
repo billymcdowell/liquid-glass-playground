@@ -44,7 +44,7 @@ export function Today() {
           <button type="button" aria-label="Notifications, 3 new" onClick={() => toast('3 new notifications', { description: 'A boarding pass, a latte and a sunset.' })} className="press grid size-12 place-items-center rounded-full border border-white/25 bg-white/15 text-ink backdrop-blur-xl">
             <I icon={Notification01Icon} size={22} />
           </button>
-          <GlassBadge className="absolute -top-2 -right-1 bg-rose-600 text-white">3 new</GlassBadge>
+          <GlassBadge fixed className="absolute -top-1 -right-1 !w-[22px] bg-rose-600 text-white">3</GlassBadge>
         </Spot>
       }
     >

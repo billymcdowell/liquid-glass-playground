@@ -65,7 +65,7 @@ export function Cafe() {
           <div className="grid size-12 place-items-center rounded-full border border-white/25 bg-white/15 text-ink backdrop-blur-xl" role="img" aria-label={`Basket, ${cart.length} items`}>
             <I icon={ShoppingBag01Icon} size={22} />
           </div>
-          {cart.length > 0 && <GlassBadge className="absolute -top-2 -right-3 bg-orange-700 text-white">{`${cart.length} in`}</GlassBadge>}
+          {cart.length > 0 && <GlassBadge fixed className="absolute -top-1 -right-1 !w-[22px] bg-orange-700 text-white">{String(cart.length)}</GlassBadge>}
         </Spot>
       }
     >

@@ -27,6 +27,8 @@ export type GlassBadgeProps = {
   speed?: number
   /** Opacity of the tint over the backdrop (0–1). */
   tint?: number
+  /** Local patch: a still, centred label (no marquee) for short counts like "3". */
+  fixed?: boolean
   className?: string
 }
 
@@ -35,7 +37,7 @@ const OPTICS = (OPTION_UNITS * 1.35) / 120
 const HOVER_SPEED = 3.5
 const HOVER_ACCEL = 1.6
 
-export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, className = '' }: GlassBadgeProps) {
+export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, fixed = false, className = '' }: GlassBadgeProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -81,8 +83,8 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
       dirty: true,
       visible: false,
       step: (dt, reduced) => {
-        still = reduced
-        if (reduced || !view.visible) return false
+        still = reduced || fixed
+        if (reduced || fixed || !view.visible) return false
         rate += ((hovered ? HOVER_SPEED : 1) - rate) * Math.min(1, dt * HOVER_ACCEL)
         offset += dt * speed * rate
         return true
@@ -240,7 +242,7 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
       parent?.removeEventListener('pointerleave', leave)
       delete host.dataset.glassReady
     }
-  }, [children, dotColor, speed, tint])
+  }, [children, dotColor, speed, tint, fixed])
 
   return (
     <span
@@ -258,7 +260,7 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
       <span
         aria-hidden
         data-glass-fallback=""
-        className="flex w-full overflow-hidden rounded-full [mask-image:linear-gradient(to_right,transparent,#000_18%,#000_82%,transparent)] motion-reduce:hidden"
+        className={`flex w-full overflow-hidden rounded-full [mask-image:linear-gradient(to_right,transparent,#000_18%,#000_82%,transparent)] motion-reduce:hidden ${fixed ? '!hidden' : ''}`}
       >
         <span data-glass-marquee="" className="flex w-max shrink-0 items-center">
           {Array.from({ length: 4 }, (_, i) => (
@@ -269,7 +271,7 @@ export function GlassBadge({ children, dotColor, speed = 0.4, tint = 0.82, class
           ))}
         </span>
       </span>
-      <span aria-hidden data-glass-fallback="" className="hidden w-full text-center motion-reduce:block">
+      <span aria-hidden data-glass-fallback="" className={`w-full text-center motion-reduce:block ${fixed ? 'block' : 'hidden'}`}>
         {children}
       </span>
     </span>

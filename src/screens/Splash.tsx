@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 
 import { GlassSlideToConfirm } from '@/components/liquid-glass'
 import { SWEEP, pullPage, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
+import { WAVES } from '@/sweeps'
 
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: false })
 const day = () => new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })
@@ -34,8 +35,8 @@ export function Splash({ onOpen }: { onOpen: () => void }) {
         sweepPage({
           ...sweepFrom(thumb, 'center'),
           under: null,
-          colors: null,
-          tune: { edge: 30, tones: 0.15, linger: 0.3, sink: 1, beat: 380 },
+          colors: WAVES.party,
+          tune: { edge: 30, tones: 0.7, linger: 0.3, sink: 1, beat: 380 },
           work,
           change,
         })

@@ -59,7 +59,7 @@ export function Gallery() {
             {[['Orange', 'New', 'bg-orange-700'], ['Violet', 'Beta', 'bg-violet-700']].map(([name, word, bg]) => (
               <span key={name} className="relative inline-block rounded-2xl bg-white/15 px-6 py-3.5 text-[14px] font-semibold">
                 {name}
-                <GlassBadge className={`absolute -top-2.5 -right-4 ${bg} text-white`}>{word}</GlassBadge>
+                <GlassBadge fixed className={`absolute -top-2.5 -right-4 ${bg} text-white`}>{word}</GlassBadge>
               </span>
             ))}
           </div>
