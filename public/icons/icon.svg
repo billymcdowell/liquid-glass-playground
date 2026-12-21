@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1b1033"/>
+      <stop offset="0.42" stop-color="#5a1f9a"/>
+      <stop offset="0.74" stop-color="#e2417f"/>
+      <stop offset="1" stop-color="#ffa24a"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff6c9"/>
+      <stop offset="0.45" stop-color="#ffc864"/>
+      <stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.62"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.38"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffd9f0" stop-opacity="0.8"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b0f52"/>
+      <stop offset="1" stop-color="#150728"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="650" r="360" fill="url(#sun)"/>
+  <circle cx="512" cy="650" r="118" fill="#fff0b8"/>
+  <path d="M0 820 C 200 740 360 790 520 760 C 700 726 860 780 1024 730 L1024 1024 L0 1024Z" fill="url(#hill)"/>
+  <path d="M232 560 L512 306 L792 560 L792 790 Q792 826 756 826 L268 826 Q232 826 232 790Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M330 826 L330 640 Q330 612 358 612 L666 612 Q694 612 694 640 L694 826" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="8"/>
+  <path d="M512 612 L512 826" stroke="#fff" stroke-opacity="0.3" stroke-width="8"/>
+  <ellipse cx="400" cy="470" rx="70" ry="22" transform="rotate(-38 400 470)" fill="#fff" fill-opacity="0.55"/>
+</svg>
