@@ -3,7 +3,6 @@ import { flushSync } from 'react-dom'
 
 import { GlassSlideToConfirm } from '@/components/liquid-glass'
 import { SWEEP, pullPage, sweepFrom, sweepPage } from '@/components/liquid-glass/glass-sweep'
-import { WAVES } from '@/sweeps'
 
 const clock = () => new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: false })
 const day = () => new Date().toLocaleDateString([], { weekday: 'long', day: 'numeric', month: 'long' })
@@ -35,8 +34,8 @@ export function Splash({ onOpen }: { onOpen: () => void }) {
         sweepPage({
           ...sweepFrom(thumb, 'center'),
           under: null,
-          colors: WAVES.party,
-          tune: { edge: 30, tones: 0.7, linger: 0.3, sink: 1, beat: 380 },
+          colors: null,
+          tune: { edge: 30, tones: 0.15, linger: 0.3, sink: 1, beat: 380 },
           work,
           change,
         })
@@ -61,15 +60,17 @@ export function Splash({ onOpen }: { onOpen: () => void }) {
 
       <div className="rise" style={{ animationDelay: '0.12s' }}>
         <h1 className="font-display shadow-text text-[58px] leading-[0.95] font-semibold tracking-tight text-ink italic">Glasshouse</h1>
-        <p className="shadow-text mx-auto mt-3 max-w-[17rem] text-balance text-[17px] leading-snug font-medium text-ink-2">A pocket day, made entirely of glass.</p>
+        <p className="shadow-text mx-auto mt-3 max-w-[17rem] text-balance text-[18px] leading-snug font-semibold text-ink" style={{ textShadow: "0 1px 3px rgba(10,4,30,.55), 0 2px 22px rgba(10,4,30,.5)" }}>A pocket day, made entirely of glass.</p>
       </div>
 
       <div ref={slide} className="flex w-full justify-center" data-gallery="slide">
         {/* room for the thumb's shadow; the page leans in around this box */}
         <div data-sweep-keep="" className="-mx-20 -mt-12 -mb-28 box-content w-full max-w-sm rounded-[80px] px-20 pt-12 pb-28">
-          <GlassSlideToConfirm size="xl" fill={false} pendingLabel="Opening" successLabel="Opening" onConfirm={open} className="w-full">
-            Slide to open
-          </GlassSlideToConfirm>
+          <div className="rounded-full bg-black/35 ring-1 ring-white/35 backdrop-blur-sm">
+            <GlassSlideToConfirm size="xl" fill={false} pendingLabel="Opening" successLabel="Opening" onConfirm={open} className="w-full">
+              Slide to open
+            </GlassSlideToConfirm>
+          </div>
         </div>
       </div>
     </main>

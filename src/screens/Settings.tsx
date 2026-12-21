@@ -47,7 +47,7 @@ export function Settings() {
       </Panel>
 
       <Panel title="About">
-        <GlassAccordion tint={0.34} className="relative flex min-h-[15rem] w-full items-center gap-3">
+        <GlassAccordion tint={0.34} className="relative flex min-h-[18rem] w-full items-center gap-3">
           <div className="flex flex-col gap-3">
             <GlassAccordionPrevious aria-label="Previous" />
             <GlassAccordionNext aria-label="Next" />
